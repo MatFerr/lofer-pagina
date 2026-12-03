@@ -1,0 +1,9 @@
+# Archivos que NO se publican como assets del sitio
+.git
+.gitignore
+wrangler.toml
+worker.js
+README.md
+.assetsignore
+node_modules
+.DS_Store

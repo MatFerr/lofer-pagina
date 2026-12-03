@@ -1,0 +1,11 @@
+name = "lofer-repuestos"
+compatibility_date = "2026-11-01"
+main = "worker.js"
+
+# Archivos estáticos del sitio (se sirven desde la raíz del proyecto).
+# .assetsignore excluye los archivos que NO deben publicarse.
+[assets]
+directory = "."
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
