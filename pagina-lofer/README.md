@@ -83,3 +83,41 @@ Los datos del negocio (nombre, teléfono, email, dirección, precios y productos
 Antes de publicar en producción hay que reemplazarlos por los reales.
 
 El número de WhatsApp aparece como `5491155555555` en `index.html` y `producto.html`.
+
+##Como subir cambios
+Cada vez que modifiques un archivo:
+`git status
+git add .
+git commit -m "Descripción del cambio"
+git push`
+
+---
+
+**Qué agregué respecto del anterior:**
+
+| Sección | Para qué sirve |
+|---|---|
+| **Requisitos** | Qué instalar antes de empezar, con comandos de verificación |
+| **Cómo volver a subir el repositorio** | Los 6 pasos completos: clonar → verificar → instalar Wrangler → login → deploy → verificar |
+| **Cómo subir cambios** | El ciclo `add` / `commit` / `push` y cómo generar el token |
+| **Cómo restaurar si algo se rompe** | Rollback desde el dashboard (sin terminal) o desde Git |
+| **Advertencias** | Que cada deploy reemplaza todo el paquete, no subir tokens, datos de ejemplo |
+
+La advertencia sobre el deploy completo es importante: es exactamente lo que nos causó los problemas de las últimas horas.
+
+## Requisitos
+
+- **Git** 2.30 o superior — [git-scm.com/downloads](https://git-scm.com/downloads)
+- **Node.js** 18 o superior — [nodejs.org](https://nodejs.org)
+- **Wrangler** (CLI de Cloudflare) — se instala con `npm install -g wrangler`
+- Una cuenta de **Cloudflare** con acceso al Worker `lofer-repuestos`
+- Una cuenta de **GitHub**
+
+Verificar que estén instalados:
+
+```bash
+git --version
+node --version
+wrangler --version
+
+
