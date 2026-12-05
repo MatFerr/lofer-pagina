@@ -1,15 +1,21 @@
 name = "lofer-repuestos"
-compatibility_date = "2026-11-01"
 main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = [
+  "/",
+  "/index.html",
+  "/producto",
+  "/producto/*",
+  "/catalogo",
+  "/catalogo/*",
+  "/api/*"
+]
 
 [[d1_databases]]
 binding = "DB"
 database_name = "lofer-catalogo"
 database_id = "8059e376-2ea9-4dc1-a7b1-9d3619289a68"
-
-[assets]
-directory = "."
-binding = "ASSETS"
-html_handling = "auto-trailing-slash"
-not_found_handling = "404-page"
-run_worker_first = ["/producto", "/producto/*", "/catalogo", "/catalogo/*", "/api/*"]
