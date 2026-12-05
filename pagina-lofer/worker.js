@@ -1,28 +1,5 @@
-const IMGS = {
-  filtro: "/assets/filtro-aceite.svg",
-  freno: "/assets/pastillas-freno.svg",
-  amortiguador: "/assets/amortiguador.svg",
-  turbo: "/assets/turbo.svg",
-  bomba: "/assets/bomba-agua.svg",
-  embrague: "/assets/embrague.svg",
-  optica: "/assets/optica.svg",
-  bateria: "/assets/bateria.svg",
-  levas: "/assets/arbol-levas.svg",
-  ciguenal: "/assets/ciguenal.svg",
-  valvulas: "/assets/valvulas.svg",
-  inyector: "/assets/inyector.svg",
-  radiador: "/assets/radiador.svg",
-  compresor: "/assets/compresor-aire.svg",
-  rodamiento: "/assets/rodamiento.svg",
-  correa: "/assets/correa.svg",
-  resorte: "/assets/resorte.svg",
-  direccion: "/assets/direccion.svg",
-  diferencial: "/assets/diferencial.svg",
-  lubricante: "/assets/lubricante.svg"
-};
-
+const IMGS = { filtro: "/assets/filtro-aceite.svg", freno: "/assets/pastillas-freno.svg", amortiguador: "/assets/amortiguador.svg", turbo: "/assets/turbo.svg", bomba: "/assets/bomba-agua.svg", embrague: "/assets/embrague.svg", optica: "/assets/optica.svg", bateria: "/assets/bateria.svg", levas: "/assets/arbol-levas.svg", ciguenal: "/assets/ciguenal.svg", valvulas: "/assets/valvulas.svg", inyector: "/assets/inyector.svg", radiador: "/assets/radiador.svg", compresor: "/assets/compresor-aire.svg", rodamiento: "/assets/rodamiento.svg", correa: "/assets/correa.svg", resorte: "/assets/resorte.svg", direccion: "/assets/direccion.svg", diferencial: "/assets/diferencial.svg", lubricante: "/assets/lubricante.svg" };
 const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-
 function pickImage(name) {
   const n = norm(name);
   if (n.indexOf("filtro") !== -1) return IMGS.filtro;
@@ -47,32 +24,25 @@ function pickImage(name) {
   if (/aceite|lubricante|grasa|aditivo/.test(n)) return IMGS.lubricante;
   return IMGS.filtro;
 }
-
-const esc = (s) => String(s == null ? "" : s)
-  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-  .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-
+const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+const LOGO_SVG = "<svg class=\"logo-img\" viewBox=\"0 0 800 310\" width=\"108\" height=\"42\" role=\"img\" aria-label=\"Lofer Repuestos\" xmlns=\"http://www.w3.org/2000/svg\"><defs><radialGradient id=\"lg\" cx=\"35%\" cy=\"30%\" r=\"75%\"><stop offset=\"0%\" stop-color=\"#FFE45C\"/><stop offset=\"50%\" stop-color=\"#FDC500\"/><stop offset=\"100%\" stop-color=\"#E6A800\"/></radialGradient><linearGradient id=\"blk\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#2a2a2a\"/><stop offset=\"35%\" stop-color=\"#0d0d0d\"/><stop offset=\"100%\" stop-color=\"#000000\"/></linearGradient><linearGradient id=\"gray\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#d9d9d9\"/><stop offset=\"100%\" stop-color=\"#c2c2c2\"/></linearGradient></defs><rect x=\"248\" y=\"58\" width=\"550\" height=\"234\" rx=\"8\" fill=\"#FDC500\"/><rect x=\"250\" y=\"60\" width=\"526\" height=\"156\" rx=\"2\" fill=\"url(#blk)\"/><rect x=\"250\" y=\"60\" width=\"526\" height=\"156\" rx=\"2\" fill=\"none\" stroke=\"#f0f0f0\" stroke-width=\"2\"/><rect x=\"250\" y=\"216\" width=\"526\" height=\"56\" fill=\"url(#gray)\"/><text x=\"345\" y=\"180\" font-family=\"Arial Black, Arial, Helvetica, sans-serif\" font-size=\"118\" font-weight=\"900\" fill=\"#ffffff\" letter-spacing=\"1\">LOFER</text><text x=\"350\" y=\"212\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"48\" font-weight=\"800\" fill=\"#ffffff\" letter-spacing=\"1\">REPUESTOS</text><text x=\"513\" y=\"256\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"40\" font-weight=\"500\" fill=\"#111111\">Importación / Distribución</text><circle cx=\"150\" cy=\"155\" r=\"150\" fill=\"url(#lg)\"/><ellipse cx=\"100\" cy=\"90\" rx=\"72\" ry=\"46\" fill=\"#ffffff\" opacity=\"0.22\"/><ellipse cx=\"102\" cy=\"122\" rx=\"24\" ry=\"30\" transform=\"rotate(-12 102 122)\" fill=\"url(#blk)\"/><ellipse cx=\"150\" cy=\"98\" rx=\"26\" ry=\"33\" fill=\"url(#blk)\"/><ellipse cx=\"198\" cy=\"122\" rx=\"24\" ry=\"30\" transform=\"rotate(12 198 122)\" fill=\"url(#blk)\"/><ellipse cx=\"94\" cy=\"110\" rx=\"8\" ry=\"11\" transform=\"rotate(-12 94 110)\" fill=\"#ffffff\" opacity=\"0.35\"/><ellipse cx=\"142\" cy=\"86\" rx=\"9\" ry=\"12\" fill=\"#ffffff\" opacity=\"0.35\"/><ellipse cx=\"190\" cy=\"110\" rx=\"8\" ry=\"11\" transform=\"rotate(12 190 110)\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"92\" y=\"150\" width=\"116\" height=\"46\" rx=\"23\" fill=\"url(#blk)\"/><rect x=\"98\" y=\"180\" width=\"30\" height=\"70\" rx=\"14\" fill=\"url(#blk)\"/><rect x=\"134\" y=\"180\" width=\"30\" height=\"70\" rx=\"14\" fill=\"url(#blk)\"/><rect x=\"170\" y=\"180\" width=\"30\" height=\"70\" rx=\"14\" fill=\"url(#blk)\"/><ellipse cx=\"135\" cy=\"165\" rx=\"30\" ry=\"10\" fill=\"#ffffff\" opacity=\"0.14\"/></svg>";
+const LOGO_ANCHOR = '<a class="logo" href="/" aria-label="Lofer Repuestos, inicio">' + LOGO_SVG + '</a>';
+const HOME_HTML = "<!DOCTYPE html>\n<html lang=\"es-AR\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Lofer Repuestos | Repuestos de camiones originales y alternativos</title>\n<meta name=\"description\" content=\"Venta de repuestos para camiones: motor, frenos, suspensión, transmisión y filtros. Stock permanente, marcas originales y alternativas de calidad. Envíos a todo el país.\">\n<meta name=\"theme-color\" content=\"#000000\"><link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\"><link rel=\"stylesheet\" href=\"/styles.css\"></head>\n<body>\n<div class=\"topbar\"><div class=\"wrap topbar-inner\"><span>Envíos a todo el país</span><span class=\"dot\">·</span><span>Lun a Vie 8:30–18:00 · Sáb 9:00–13:00</span><span class=\"dot\">·</span><a href=\"tel:+541155555555\">(011) 5555-5555</a></div></div>\n<header class=\"header\" id=\"header\"><div class=\"wrap header-inner\">\n<a class=\"logo\" href=\"/\" aria-label=\"Lofer Repuestos, inicio\"><svg class=\"logo-img\" viewBox=\"0 0 800 310\" width=\"108\" height=\"42\" role=\"img\" aria-label=\"Lofer Repuestos\" xmlns=\"http://www.w3.org/2000/svg\"><defs><radialGradient id=\"lg\" cx=\"35%\" cy=\"30%\" r=\"75%\"><stop offset=\"0%\" stop-color=\"#FFE45C\"/><stop offset=\"50%\" stop-color=\"#FDC500\"/><stop offset=\"100%\" stop-color=\"#E6A800\"/></radialGradient><linearGradient id=\"blk\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#2a2a2a\"/><stop offset=\"35%\" stop-color=\"#0d0d0d\"/><stop offset=\"100%\" stop-color=\"#000000\"/></linearGradient><linearGradient id=\"gray\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#d9d9d9\"/><stop offset=\"100%\" stop-color=\"#c2c2c2\"/></linearGradient></defs><rect x=\"248\" y=\"58\" width=\"550\" height=\"234\" rx=\"8\" fill=\"#FDC500\"/><rect x=\"250\" y=\"60\" width=\"526\" height=\"156\" rx=\"2\" fill=\"url(#blk)\"/><rect x=\"250\" y=\"60\" width=\"526\" height=\"156\" rx=\"2\" fill=\"none\" stroke=\"#f0f0f0\" stroke-width=\"2\"/><rect x=\"250\" y=\"216\" width=\"526\" height=\"56\" fill=\"url(#gray)\"/><text x=\"345\" y=\"180\" font-family=\"Arial Black, Arial, Helvetica, sans-serif\" font-size=\"118\" font-weight=\"900\" fill=\"#ffffff\" letter-spacing=\"1\">LOFER</text><text x=\"350\" y=\"212\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"48\" font-weight=\"800\" fill=\"#ffffff\" letter-spacing=\"1\">REPUESTOS</text><text x=\"513\" y=\"256\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"40\" font-weight=\"500\" fill=\"#111111\">Importación / Distribución</text><circle cx=\"150\" cy=\"155\" r=\"150\" fill=\"url(#lg)\"/><ellipse cx=\"100\" cy=\"90\" rx=\"72\" ry=\"46\" fill=\"#ffffff\" opacity=\"0.22\"/><ellipse cx=\"102\" cy=\"122\" rx=\"24\" ry=\"30\" transform=\"rotate(-12 102 122)\" fill=\"url(#blk)\"/><ellipse cx=\"150\" cy=\"98\" rx=\"26\" ry=\"33\" fill=\"url(#blk)\"/><ellipse cx=\"198\" cy=\"122\" rx=\"24\" ry=\"30\" transform=\"rotate(12 198 122)\" fill=\"url(#blk)\"/><ellipse cx=\"94\" cy=\"110\" rx=\"8\" ry=\"11\" transform=\"rotate(-12 94 110)\" fill=\"#ffffff\" opacity=\"0.35\"/><ellipse cx=\"142\" cy=\"86\" rx=\"9\" ry=\"12\" fill=\"#ffffff\" opacity=\"0.35\"/><ellipse cx=\"190\" cy=\"110\" rx=\"8\" ry=\"11\" transform=\"rotate(12 190 110)\" fill=\"#ffffff\" opacity=\"0.35\"/><rect x=\"92\" y=\"150\" width=\"116\" height=\"46\" rx=\"23\" fill=\"url(#blk)\"/><rect x=\"98\" y=\"180\" width=\"30\" height=\"70\" rx=\"14\" fill=\"url(#blk)\"/><rect x=\"134\" y=\"180\" width=\"30\" height=\"70\" rx=\"14\" fill=\"url(#blk)\"/><rect x=\"170\" y=\"180\" width=\"30\" height=\"70\" rx=\"14\" fill=\"url(#blk)\"/><ellipse cx=\"135\" cy=\"165\" rx=\"30\" ry=\"10\" fill=\"#ffffff\" opacity=\"0.14\"/></svg></a>\n<nav class=\"nav\" id=\"nav\"><a href=\"#repuestos\">Repuestos</a><a href=\"#catalogo\">Catálogo</a><a href=\"#marcas\">Marcas</a><a href=\"#nosotros\">Nosotros</a><a href=\"#contacto\">Contacto</a><a class=\"btn btn-primary nav-cta\" href=\"https://wa.me/5491155555555?text=Hola%2C%20quiero%20cotizar%20un%20repuesto\" target=\"_blank\" rel=\"noopener\">Cotizar por WhatsApp</a></nav>\n<button class=\"burger\" id=\"burger\" aria-label=\"Abrir menú\" aria-expanded=\"false\" aria-controls=\"nav\"><span></span><span></span><span></span></button>\n</div></header>\n<main>\n<section class=\"hero\" id=\"inicio\"><div class=\"wrap hero-inner\">\n<div class=\"hero-copy\"><p class=\"eyebrow\">Repuestos para camiones y transporte pesado</p>\n<h1>Tu camión no puede esperar.<br><span class=\"accent\">Nosotros tampoco.</span></h1>\n<p class=\"lead\">Más de 8.000 repuestos en stock para Mercedes-Benz, Scania, Volvo, Iveco, MAN, DAF y Volkswagen. Originales y alternativos de primera línea, con asesoramiento técnico real.</p>\n<div class=\"hero-actions\"><a class=\"btn btn-primary btn-lg\" href=\"https://wa.me/5491155555555?text=Hola%2C%20quiero%20cotizar%20un%20repuesto\" target=\"_blank\" rel=\"noopener\">Cotizar por WhatsApp</a><a class=\"btn btn-ghost btn-lg\" href=\"#catalogo\">Ver catálogo</a></div>\n<ul class=\"hero-stats\"><li><strong>25+</strong><span>años en el rubro</span></li><li><strong>8.000+</strong><span>repuestos en stock</span></li><li><strong>24/48h</strong><span>despacho nacional</span></li></ul></div>\n<div class=\"hero-art\" aria-hidden=\"true\">\n<div class=\"art-card\"><div class=\"art-head\"><span class=\"pill\">En stock</span><span class=\"art-code\">Cód. 000 420 55 82</span></div><h3>Kit de frenos completo</h3><p>Pastillas, discos y sensores para eje delantero.</p><div class=\"art-bars\"><i></i><i></i><i></i></div></div>\n<div class=\"art-card art-card--offset\"><div class=\"art-head\"><span class=\"pill pill--alt\">Original</span><span class=\"art-code\">Filtro de aceite</span></div><h3>Mantenimiento programado</h3><p>Combos de service con precio cerrado.</p><div class=\"art-bars\"><i></i><i></i><i></i></div></div>\n</div></div></section>\n<section class=\"section\" id=\"repuestos\"><div class=\"wrap\">\n<header class=\"section-head\"><p class=\"eyebrow\">Rubros</p><h2>Todo lo que tu unidad necesita</h2><p class=\"section-sub\">Si no lo tenemos en góndola, lo conseguimos. Consultanos por cualquier número de parte.</p></header>\n<div class=\"grid grid-4\">\n<article class=\"card\"><div class=\"card-icon\"><svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 17V9h4l2-3h5l2 3h3v8zM8 17a2 2 0 1 0 4 0M14 17a2 2 0 1 0 4 0\"/></svg></div><h3>Motor</h3><p>Pistones, camisas, juntas, bombas de agua y aceite, turbos y culatas.</p></article>\n<article class=\"card\"><div class=\"card-icon\"><svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" d=\"M12 4v2M12 18v2M4 12h2M18 12h2\"/></svg></div><h3>Frenos</h3><p>Pastillas, discos, campanas, mordazas, válvulas y kits de aire.</p></article>\n<article class=\"card\"><div class=\"card-icon\"><svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 15h18M6 15V9m12 6V9M9 12h6\"/></svg></div><h3>Suspensión</h3><p>Amortiguadores, bolsas de aire, bujes, elásticos y rótulas.</p></article>\n<article class=\"card\"><div class=\"card-icon\"><svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 3v4m0 10v4M3 12h4m10 0h4M6 6l3 3m6 6 3 3M18 6l-3 3M9 15l-3 3\"/></svg></div><h3>Transmisión</h3><p>Embragues, cajas, cardanes, coronas y piñones, diferenciales.</p></article>\n<article class=\"card\"><div class=\"card-icon\"><svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 4h10l-1 6H8zM8 10v10h8V10M10 14h4\"/></svg></div><h3>Filtros</h3><p>Aceite, combustible, aire y secadores. Combos de service completos.</p></article>\n<article class=\"card\"><div class=\"card-icon\"><svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 2 4 14h6l-1 8 9-12h-6z\"/></svg></div><h3>Eléctrico</h3><p>Alternadores, burros de arranque, sensores, faros y baterías.</p></article>\n<article class=\"card\"><div class=\"card-icon\"><svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 8h16v8H4zM8 8v8M16 8v8\"/></svg></div><h3>Carrocería</h3><p>Espejos, ópticas, paragolpes, guardabarros y accesorios.</p></article>\n<article class=\"card\"><div class=\"card-icon\"><svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 3s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z\"/></svg></div><h3>Lubricantes</h3><p>Aceites de motor, hidráulicos, refrigerantes y grasas de alta performance.</p></article>\n</div></div></section>\n<section class=\"section section--alt\" id=\"catalogo\"><div class=\"wrap\">\n<header class=\"catalog-head\"><div class=\"section-head\" style=\"margin-bottom:0\"><p class=\"eyebrow\">Catálogo</p><h2>Productos destacados</h2><p class=\"section-sub\">Buscá por código, escribí el nombre o dictalo con el micrófono. También podés filtrar por marca.</p></div>\n<a class=\"btn btn-ghost\" href=\"https://wa.me/5491155555555?text=Hola%2C%20quiero%20ver%20el%20cat%C3%A1logo%20completo\" target=\"_blank\" rel=\"noopener\">Ver catálogo completo</a></header>\n<div class=\"filters\" id=\"catalogFilters\">\n<div class=\"search-box\"><svg class=\"search-icon\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"m16.5 16.5 4 4\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>\n<input type=\"search\" id=\"catalogSearch\" class=\"search-input\" placeholder=\"Buscar por código o nombre (ej. pastillas Scania)\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"Buscar producto por código o nombre\">\n<button type=\"button\" class=\"search-clear\" id=\"searchClear\" hidden aria-label=\"Borrar búsqueda\">&times;</button>\n<button type=\"button\" class=\"mic-btn\" id=\"voiceSearch\" hidden aria-label=\"Buscar por voz\" aria-pressed=\"false\" title=\"Buscar por voz\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3m5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z\"/></svg></button>\n</div>\n<p class=\"voice-hint\" id=\"voiceHint\" hidden aria-live=\"polite\"></p>\n<div class=\"filter-group\"><span class=\"filter-label\">Marca</span><div class=\"chips\" data-filter-group=\"brand\" role=\"group\" aria-label=\"Filtrar por marca\">\n<button type=\"button\" class=\"chip is-active\" data-value=\"all\" aria-pressed=\"true\">Todas</button>\n<button type=\"button\" class=\"chip\" data-value=\"mercedes-benz\" aria-pressed=\"false\">Mercedes-Benz</button>\n<button type=\"button\" class=\"chip\" data-value=\"scania\" aria-pressed=\"false\">Scania</button>\n<button type=\"button\" class=\"chip\" data-value=\"volvo\" aria-pressed=\"false\">Volvo</button>\n<button type=\"button\" class=\"chip\" data-value=\"iveco\" aria-pressed=\"false\">Iveco</button>\n<button type=\"button\" class=\"chip\" data-value=\"man\" aria-pressed=\"false\">MAN</button>\n<button type=\"button\" class=\"chip\" data-value=\"daf\" aria-pressed=\"false\">DAF</button>\n<button type=\"button\" class=\"chip\" data-value=\"volkswagen\" aria-pressed=\"false\">Volkswagen</button>\n<button type=\"button\" class=\"chip\" data-value=\"universal\" aria-pressed=\"false\">Universales</button></div></div>\n<div class=\"filter-status\"><span id=\"filterCount\" aria-live=\"polite\">12 productos</span><button type=\"button\" class=\"chip chip--reset\" id=\"filterReset\" hidden>Limpiar filtros</button></div>\n</div>\n<div class=\"grid grid-4\">\n<article class=\"product\" data-code=\"LFR-0001\" data-brand=\"mercedes-benz\" data-category=\"filtros\"><a class=\"product-media\" href=\"/producto?codigo=LFR-0001\" aria-label=\"Ver ficha de Filtro de aceite OM457\"><img src=\"/assets/filtro-aceite.svg\" alt=\"Filtro de aceite Mercedes-Benz OM457\" width=\"800\" height=\"600\" loading=\"lazy\"><span class=\"badge\">Original</span></a><div class=\"product-body\"><span class=\"product-code\">LFR-0001</span><h3><a href=\"/producto?codigo=LFR-0001\">Filtro de aceite OM457</a></h3><p>Mercedes-Benz Actros / Axor · Motor OM457 · Ref. FO-457</p><a class=\"product-more\" href=\"/producto?codigo=LFR-0001\">Ver ficha completa →</a><div class=\"product-foot\"><span class=\"product-price\">$48.900</span><a class=\"btn btn-sm btn-ghost\" href=\"https://wa.me/5491155555555?text=Hola%2C%20consulto%20por%20el%20filtro%20de%20aceite%20OM457\" target=\"_blank\" rel=\"noopener\">Consultar</a></div></div></article>\n<article class=\"product\" data-code=\"LFR-0002\" data-brand=\"scania\" data-category=\"frenos\"><a class=\"product-media\" href=\"/producto?codigo=LFR-0002\" aria-label=\"Ver ficha de Pastillas de freno Scania\"><img src=\"/assets/pastillas-freno.svg\" alt=\"Pastillas de freno Scania R Serie\" width=\"800\" height=\"600\" loading=\"lazy\"><span class=\"badge\">En stock</span></a><div class=\"product-body\"><span class=\"product-code\">LFR-0002</span><h3><a href=\"/producto?codigo=LFR-0002\">Pastillas de freno</a></h3><p>Scania R / P Serie · Eje delantero · Ref. PF-1180</p><a class=\"product-more\" href=\"/producto?codigo=LFR-0002\">Ver ficha completa →</a><div class=\"product-foot\"><span class=\"product-price\">$126.400</span><a class=\"btn btn-sm btn-ghost\" href=\"https://wa.me/5491155555555?text=Hola%2C%20consulto%20por%20las%20pastillas%20de%20freno%20PF-1180\" target=\"_blank\" rel=\"noopener\">Consultar</a></div></div></article>\n<article class=\"product\" data-code=\"LFR-0003\" data-brand=\"volvo\" data-category=\"suspension\"><a class=\"product-media\" href=\"/producto?codigo=LFR-0003\" aria-label=\"Ver ficha de Amortiguador delantero Volvo\"><img src=\"/assets/amortiguador.svg\" alt=\"Amortiguador delantero Volvo FH\" width=\"800\" height=\"600\" loading=\"lazy\"><span class=\"badge badge--alt\">Alternativo</span></a><div class=\"product-body\"><span class=\"product-code\">LFR-0003</span><h3><a href=\"/producto?codigo=LFR-0003\">Amortiguador delantero</a></h3><p>Volvo FH / FM · Cabina · Gas · Ref. AM-2240</p><a class=\"product-more\" href=\"/producto?codigo=LFR-0003\">Ver ficha completa →</a><div class=\"product-foot\"><span class=\"product-price\">$289.900</span><a class=\"btn btn-sm btn-ghost\" href=\"https://wa.me/5491155555555?text=Hola%2C%20consulto%20por%20el%20amortiguador%20AM-2240\" target=\"_blank\" rel=\"noopener\">Consultar</a></div></div></article>\n<article class=\"product\" data-code=\"LFR-0004\" data-brand=\"iveco\" data-category=\"motor\"><a class=\"product-media\" href=\"/producto?codigo=LFR-0004\" aria-label=\"Ver ficha de Turbocompresor Iveco\"><img src=\"/assets/turbo.svg\" alt=\"Turbocompresor Iveco Stralis 420\" width=\"800\" height=\"600\" loading=\"lazy\"><span class=\"badge\">Original</span></a><div class=\"product-body\"><span class=\"product-code\">LFR-0004</span><h3><a href=\"/producto?codigo=LFR-0004\">Turbocompresor</a></h3><p>Iveco Stralis 420 · Cursor 13 · Ref. TB-4200</p><a class=\"product-more\" href=\"/producto?codigo=LFR-0004\">Ver ficha completa →</a><div class=\"product-foot\"><span class=\"product-price\">$1.845.000</span><a class=\"btn btn-sm btn-ghost\" href=\"https://wa.me/5491155555555?text=Hola%2C%20consulto%20por%20el%20turbo%20TB-4200\" target=\"_blank\" rel=\"noopener\">Consultar</a></div></div></article>\n<article class=\"product\" data-code=\"LFR-0005\" data-brand=\"volkswagen\" data-category=\"carroceria\"><a class=\"product-media\" href=\"/producto?codigo=LFR-0005\" aria-label=\"Ver ficha de Óptica delantera izquierda\"><img src=\"/assets/optica.svg\" alt=\"Óptica delantera izquierda Volkswagen Constellation\" width=\"800\" height=\"600\" loading=\"lazy\"><span class=\"badge\">En stock</span></a><div class=\"product-body\"><span class=\"product-code\">LFR-0005</span><h3><a href=\"/producto?codigo=LFR-0005\">Óptica delantera izquierda</a></h3><p>Volkswagen Constellation 17.190 / 24.250 · Ref. OP-3310</p><a class=\"product-more\" href=\"/producto?codigo=LFR-0005\">Ver ficha completa →</a><div class=\"product-foot\"><span class=\"product-price\">$312.500</span><a class=\"btn btn-sm btn-ghost\" href=\"https://wa.me/5491155555555?text=Hola%2C%20consulto%20por%20la%20%C3%B3ptica%20OP-3310\" target=\"_blank\" rel=\"noopener\">Consultar</a></div></div></article>\n<article class=\"product\" data-code=\"LFR-0006\" data-brand=\"man\" data-category=\"transmision\"><a class=\"product-media\" href=\"/producto?codigo=LFR-0006\" aria-label=\"Ver ficha de Kit de embrague MAN\"><img src=\"/assets/embrague.svg\" alt=\"Kit de embrague MAN TGX\" width=\"800\" height=\"600\" loading=\"lazy\"><span class=\"badge badge--alt\">Alternativo</span></a><div class=\"product-body\"><span class=\"product-code\">LFR-0006</span><h3><a href=\"/producto?codigo=LFR-0006\">Kit de embrague</a></h3><p>MAN TGX 440 · Plato, disco y rulemán · Ref. EM-5502</p><a class=\"product-more\" href=\"/producto?codigo=LFR-0006\">Ver ficha completa →</a><div class=\"product-foot\"><span class=\"product-price\">$978.000</span><a class=\"btn btn-sm btn-ghost\" href=\"https://wa.me/5491155555555?text=Hola%2C%20consulto%20por%20el%20kit%20de%20embrague%20EM-5502\" target=\"_blank\" rel=\"noopener\">Consultar</a></div></div></article>\n<article class=\"product\" data-code=\"LFR-0007\" data-brand=\"daf\" data-category=\"motor\"><a class=\"product-media\" href=\"/producto?codigo=LFR-0007\" aria-label=\"Ver ficha de Bomba de agua DAF\"><img src=\"/assets/bomba-agua.svg\" alt=\"Bomba de agua DAF XF\" width=\"800\" height=\"600\" loading=\"lazy\"><span class=\"badge\">Original</span></a><div class=\"product-body\"><span class=\"product-code\">LFR-0007</span><h3><a href=\"/producto?codigo=LFR-0007\">Bomba de agua</a></h3><p>DAF XF 105 · Motor PACCAR MX · Ref. BA-6615</p><a class=\"product-more\" href=\"/producto?codigo=LFR-0007\">Ver ficha completa →</a><div class=\"product-foot\"><span class=\"product-price\">$215.700</span><a class=\"btn btn-sm btn-ghost\" href=\"https://wa.me/5491155555555?text=Hola%2C%20consulto%20por%20la%20bomba%20de%20agua%20BA-6615\" target=\"_blank\" rel=\"noopener\">Consultar</a></div></div></article>\n<article class=\"product\" data-code=\"LFR-0008\" data-brand=\"universal\" data-category=\"electrico\"><a class=\"product-media\" href=\"/producto?codigo=LFR-0008\" aria-label=\"Ver ficha de Batería 12V 180Ah\"><img src=\"/assets/bateria.svg\" alt=\"Batería 12V 180Ah para camión\" width=\"800\" height=\"600\" loading=\"lazy\"><span class=\"badge\">En stock</span></a><div class=\"product-body\"><span class=\"product-code\">LFR-0008</span><h3><a href=\"/producto?codigo=LFR-0008\">Batería 12V 180Ah</a></h3><p>Libre de mantenimiento · 950 CCA · Ref. BT-1800</p><a class=\"product-more\" href=\"/producto?codigo=LFR-0008\">Ver ficha completa →</a><div class=\"product-foot\"><span class=\"product-price\">$389.000</span><a class=\"btn btn-sm btn-ghost\" href=\"https://wa.me/5491155555555?text=Hola%2C%20consulto%20por%20la%20bater%C3%ADa%20BT-1800\" target=\"_blank\" rel=\"noopener\">Consultar</a></div></div></article>\n<article class=\"product\" data-code=\"LFR-0009\" data-brand=\"mercedes-benz\" data-category=\"filtros\"><a class=\"product-media\" href=\"/producto?codigo=LFR-0009\" aria-label=\"Ver ficha de Filtro de combustible\"><img src=\"/assets/filtro-aceite.svg\" alt=\"Filtro de combustible Mercedes-Benz Actros\" width=\"800\" height=\"600\" loading=\"lazy\"><span class=\"badge\">Original</span></a><div class=\"product-body\"><span class=\"product-code\">LFR-0009</span><h3><a href=\"/producto?codigo=LFR-0009\">Filtro de combustible</a></h3><p>Mercedes-Benz Actros / Axor · Separador de agua · Ref. FC-9021</p><a class=\"product-more\" href=\"/producto?codigo=LFR-0009\">Ver ficha completa →</a><div class=\"product-foot\"><span class=\"product-price\">$62.400</span><a class=\"btn btn-sm btn-ghost\" href=\"https://wa.me/5491155555555?text=Hola%2C%20consulto%20por%20el%20filtro%20de%20combustible%20FC-9021\" target=\"_blank\" rel=\"noopener\">Consultar</a></div></div></article>\n<article class=\"product\" data-code=\"LFR-0010\" data-brand=\"mercedes-benz\" data-category=\"frenos\"><a class=\"product-media\" href=\"/producto?codigo=LFR-0010\" aria-label=\"Ver ficha de Pastillas de freno Mercedes-Benz\"><img src=\"/assets/pastillas-freno.svg\" alt=\"Pastillas de freno Mercedes-Benz Axor\" width=\"800\" height=\"600\" loading=\"lazy\"><span class=\"badge\">En stock</span></a><div class=\"product-body\"><span class=\"product-code\">LFR-0010</span><h3><a href=\"/producto?codigo=LFR-0010\">Pastillas de freno</a></h3><p>Mercedes-Benz Axor / Atego · Eje trasero · Ref. PF-0920</p><a class=\"product-more\" href=\"/producto?codigo=LFR-0010\">Ver ficha completa →</a><div class=\"product-foot\"><span class=\"product-price\">$98.700</span><a class=\"btn btn-sm btn-ghost\" href=\"https://wa.me/5491155555555?text=Hola%2C%20consulto%20por%20las%20pastillas%20PF-0920\" target=\"_blank\" rel=\"noopener\">Consultar</a></div></div></article>\n<article class=\"product\" data-code=\"LFR-0011\" data-brand=\"scania\" data-category=\"suspension\"><a class=\"product-media\" href=\"/producto?codigo=LFR-0011\" aria-label=\"Ver ficha de Amortiguador trasero Scania\"><img src=\"/assets/amortiguador.svg\" alt=\"Amortiguador trasero Scania R Serie\" width=\"800\" height=\"600\" loading=\"lazy\"><span class=\"badge badge--alt\">Alternativo</span></a><div class=\"product-body\"><span class=\"product-code\">LFR-0011</span><h3><a href=\"/producto?codigo=LFR-0011\">Amortiguador trasero</a></h3><p>Scania R / G Serie · Eje trasero · Ref. AM-7710</p><a class=\"product-more\" href=\"/producto?codigo=LFR-0011\">Ver ficha completa →</a><div class=\"product-foot\"><span class=\"product-price\">$254.300</span><a class=\"btn btn-sm btn-ghost\" href=\"https://wa.me/5491155555555?text=Hola%2C%20consulto%20por%20el%20amortiguador%20AM-7710\" target=\"_blank\" rel=\"noopener\">Consultar</a></div></div></article>\n<article class=\"product\" data-code=\"LFR-0012\" data-brand=\"volvo\" data-category=\"filtros\"><a class=\"product-media\" href=\"/producto?codigo=LFR-0012\" aria-label=\"Ver ficha de Filtro de aire Volvo\"><img src=\"/assets/filtro-aceite.svg\" alt=\"Filtro de aire Volvo FH\" width=\"800\" height=\"600\" loading=\"lazy\"><span class=\"badge\">Original</span></a><div class=\"product-body\"><span class=\"product-code\">LFR-0012</span><h3><a href=\"/producto?codigo=LFR-0012\">Filtro de aire</a></h3><p>Volvo FH / FM · Carcasa exterior · Ref. FA-3345</p><a class=\"product-more\" href=\"/producto?codigo=LFR-0012\">Ver ficha completa →</a><div class=\"product-foot\"><span class=\"product-price\">$74.800</span><a class=\"btn btn-sm btn-ghost\" href=\"https://wa.me/5491155555555?text=Hola%2C%20consulto%20por%20el%20filtro%20de%20aire%20FA-3345\" target=\"_blank\" rel=\"noopener\">Consultar</a></div></div></article>\n</div>\n<div class=\"catalog-empty\" id=\"catalogEmpty\" hidden><p>No encontramos productos con ese código o esos filtros.</p><a class=\"btn btn-ghost\" href=\"https://wa.me/5491155555555?text=Hola%2C%20busco%20un%20repuesto\" target=\"_blank\" rel=\"noopener\">Consultanos por WhatsApp</a></div>\n<p class=\"catalog-note\">Precios en pesos argentinos con IVA incluido. Sujetos a modificación sin previo aviso. Consultá disponibilidad antes de comprar.</p>\n</div></section>\n<section class=\"section\" id=\"marcas\"><div class=\"wrap\">\n<header class=\"section-head\"><p class=\"eyebrow\">Compatibilidad</p><h2>Repuestos para las marcas que más trabajan</h2><p class=\"section-sub\">Trabajamos con líneas originales y alternativas homologadas para cada modelo.</p></header>\n<ul class=\"brands\"><li>Mercedes-Benz</li><li>Scania</li><li>Volvo</li><li>Iveco</li><li>MAN</li><li>DAF</li><li>Volkswagen</li><li>Ford</li><li>Agrale</li><li>JMC</li></ul>\n</div></section>\n<section class=\"section section--alt\" id=\"nosotros\"><div class=\"wrap\">\n<div class=\"about-grid\"><div>\n<p class=\"eyebrow\">Nosotros</p><h2>Desde 1998, arriba de la ruta</h2>\n<p class=\"about-text\">Lofer Repuestos nació en 1998 en un local de 40 m² en Villa Lugano, cuando Osvaldo Ferreyra —mecánico de camiones durante quince años— empezó a vender los repuestos que sus clientes no conseguían en ningún lado. La idea era simple: tener a mano lo que el camión necesita para volver a la ruta.</p>\n<p class=\"about-text\">Hoy somos un depósito propio de 1.200 m² con más de 8.000 códigos en stock, un equipo de 14 personas y tres generaciones de la familia detrás del mismo mostrador. Seguimos atendiendo por teléfono, seguimos conociendo cada motor y seguimos entregando en el día dentro de CABA y GBA.</p>\n<p class=\"about-text\">Trabajamos con importadores directos y distribuidores oficiales, lo que nos permite ofrecer líneas originales y alternativas homologadas, siempre con garantía escrita y factura.</p>\n<ul class=\"about-facts\"><li><strong>1998</strong><span>Año de fundación</span></li><li><strong>1.200 m²</strong><span>Depósito propio</span></li><li><strong>14</strong><span>Personas en el equipo</span></li><li><strong>3</strong><span>Generaciones familiares</span></li></ul>\n</div>\n<aside class=\"about-card\"><h3>Nuestra misión</h3><p>Que ningún camión se quede parado esperando un repuesto. Respondemos consultas en menos de 30 minutos en horario comercial y despachamos el 95% de los pedidos el mismo día.</p>\n<h3>Nuestros valores</h3><ul class=\"value-list\"><li>Precio claro, sin letra chica</li><li>Asesoramiento técnico real</li><li>Garantía y factura en cada venta</li><li>Stock publicado = stock disponible</li></ul></aside>\n</div>\n<div class=\"about-divider\"><h3 class=\"sub\">Cómo trabajamos</h3><div class=\"grid grid-4\">\n<article class=\"feature\"><span class=\"feature-num\">01</span><h3>Stock real</h3><p>Publicamos solo lo que tenemos. Si figura disponible, sale el mismo día.</p></article>\n<article class=\"feature\"><span class=\"feature-num\">02</span><h3>Asesoramiento técnico</h3><p>Nos pasás el número de chasis o de parte y te confirmamos compatibilidad.</p></article>\n<article class=\"feature\"><span class=\"feature-num\">03</span><h3>Envíos a todo el país</h3><p>Despacho en 24/48 h con seguimiento. Retiro en depósito sin cargo.</p></article>\n<article class=\"feature\"><span class=\"feature-num\">04</span><h3>Garantía escrita</h3><p>Todos los repuestos con garantía y factura. Sin sorpresas.</p></article>\n</div></div></div></section>\n<section class=\"cta-band\"><div class=\"wrap cta-inner\"><div><h2>¿Necesitás un presupuesto hoy?</h2><p>Mandanos marca, modelo y número de parte. Respondemos en minutos.</p></div>\n<a class=\"btn btn-dark btn-lg\" href=\"https://wa.me/5491155555555?text=Hola%2C%20quiero%20cotizar%20un%20repuesto\" target=\"_blank\" rel=\"noopener\">Escribir por WhatsApp</a></div></section>\n<section class=\"section\" id=\"contacto\"><div class=\"wrap contact-grid\">\n<div class=\"contact-info\"><p class=\"eyebrow\">Contacto</p><h2>Hablemos de tu unidad</h2><p class=\"section-sub\">Completá el formulario y te contactamos por WhatsApp con el presupuesto.</p>\n<ul class=\"info-list\">\n<li><span class=\"info-label\">Teléfono</span><a href=\"tel:+541155555555\">(011) 5555-5555</a></li>\n<li><span class=\"info-label\">WhatsApp</span><a href=\"https://wa.me/5491155555555\" target=\"_blank\" rel=\"noopener\">+54 9 11 5555-5555</a></li>\n<li><span class=\"info-label\">Email</span><a href=\"mailto:ventas@loferrepuestos.com.ar\">ventas@loferrepuestos.com.ar</a></li>\n<li><span class=\"info-label\">Depósito</span><span>Av. Rivadavia 12345, Buenos Aires</span></li>\n<li><span class=\"info-label\">Horarios</span><span>Lun a Vie 8:30–18:00 · Sáb 9:00–13:00</span></li>\n</ul></div>\n<form class=\"contact-form\" id=\"quoteForm\" novalidate>\n<div class=\"field\"><label for=\"nombre\">Nombre</label><input id=\"nombre\" name=\"nombre\" type=\"text\" placeholder=\"Tu nombre\" required></div>\n<div class=\"field\"><label for=\"telefono\">Teléfono</label><input id=\"telefono\" name=\"telefono\" type=\"tel\" placeholder=\"11 5555 5555\" required></div>\n<div class=\"field\"><label for=\"vehiculo\">Marca y modelo</label><input id=\"vehiculo\" name=\"vehiculo\" type=\"text\" placeholder=\"Ej: Scania R450 2018\"></div>\n<div class=\"field\"><label for=\"mensaje\">¿Qué repuesto necesitás?</label><textarea id=\"mensaje\" name=\"mensaje\" rows=\"4\" placeholder=\"Describí el repuesto o pegá el número de parte\" required></textarea></div>\n<button class=\"btn btn-primary btn-lg btn-block\" type=\"submit\">Enviar por WhatsApp</button>\n<p class=\"form-note\">Al enviar se abre WhatsApp con tu consulta ya escrita.</p>\n</form>\n</div></section>\n</main>\n<footer class=\"footer\"><div class=\"wrap footer-inner\">\n<div class=\"footer-brand\"><span class=\"logo-text\">LOFER<small>REPUESTOS</small></span><p>Repuestos para camiones y transporte pesado. Buenos Aires, Argentina.</p></div>\n<nav class=\"footer-nav\"><a href=\"#repuestos\">Repuestos</a><a href=\"#catalogo\">Catálogo</a><a href=\"#marcas\">Marcas</a><a href=\"#nosotros\">Nosotros</a><a href=\"#contacto\">Contacto</a></nav>\n</div><div class=\"wrap footer-bottom\"><span>© <span id=\"year\">2026</span> Lofer Repuestos. Todos los derechos reservados.</span></div></footer>\n<script src=\"/app.js\" defer></script>\n</body></html>";
 const HEAD = '<div class="topbar"><div class="wrap topbar-inner"><span>Envíos a todo el país</span><span class="dot">·</span><span>Lun a Vie 8:30–18:00 · Sáb 9:00–13:00</span><span class="dot">·</span><a href="tel:+541155555555">(011) 5555-5555</a></div></div>'
-  + '<header class="header" id="header"><div class="wrap header-inner">'
-  + '<a class="logo" href="/" aria-label="Lofer Repuestos, inicio"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#ffd400"/><path d="M7 9h4v11h7v3H7z" fill="#000000"/><circle cx="23" cy="21" r="3.2" fill="#000000"/></svg><span class="logo-text">LOFER<small>REPUESTOS</small></span></a>'
+  + '<header class="header" id="header"><div class="wrap header-inner">' + LOGO_ANCHOR
   + '<nav class="nav" id="nav"><a href="/#repuestos">Repuestos</a><a href="/catalogo">Catálogo</a><a href="/#marcas">Marcas</a><a href="/#nosotros">Nosotros</a><a href="/#contacto">Contacto</a><a class="btn btn-primary nav-cta" href="https://wa.me/5491155555555?text=Hola%2C%20quiero%20cotizar%20un%20repuesto" target="_blank" rel="noopener">Cotizar por WhatsApp</a></nav>'
   + '</div></header>';
-
 const FOOT = '<footer class="footer"><div class="wrap footer-inner"><div class="footer-brand"><span class="logo-text">LOFER<small>REPUESTOS</small></span><p>Repuestos para camiones y transporte pesado. Buenos Aires, Argentina.</p></div>'
   + '<nav class="footer-nav"><a href="/#repuestos">Repuestos</a><a href="/catalogo">Catálogo</a><a href="/#marcas">Marcas</a><a href="/#nosotros">Nosotros</a><a href="/#contacto">Contacto</a></nav></div>'
   + '<div class="wrap footer-bottom"><span>© <span id="year">2026</span> Lofer Repuestos. Todos los derechos reservados.</span></div></footer>';
-
 function shell(title, description, crumb, body) {
   return '<!DOCTYPE html>\n<html lang="es-AR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
-    + '<title>' + esc(title) + '</title>\n'
-    + '<meta name="description" content="' + esc(description) + '">\n'
+    + '<title>' + esc(title) + '</title>\n<meta name="description" content="' + esc(description) + '">\n'
     + '<meta name="theme-color" content="#000000"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"></head>\n'
-    + '<body>\n' + HEAD + '\n'
-    + '<main class="pd-main"><div class="wrap">\n'
+    + '<body>\n' + HEAD + '\n<main class="pd-main"><div class="wrap">\n'
     + '<nav class="breadcrumb" aria-label="Ruta de navegación"><a href="/">Inicio</a><span class="sep">/</span><a href="/catalogo">Catálogo</a><span class="sep">/</span><span>' + esc(crumb) + '</span></nav>\n'
     + body + '\n</div></main>\n' + FOOT + '\n</body></html>';
 }
-
 function notFoundPage() {
   const body = '<div class="pd-notfound"><p class="eyebrow">Código no encontrado</p><h1>No encontramos ese producto</h1>'
     + '<p class="section-sub">El código que buscás no está en el catálogo publicado. Puede que haya cambiado o que lo tengamos en stock sin publicar.</p>'
@@ -80,195 +50,133 @@ function notFoundPage() {
     + '<a class="btn btn-ghost btn-lg" href="https://wa.me/5491155555555?text=Hola%2C%20busco%20un%20repuesto" target="_blank" rel="noopener">Consultanos por WhatsApp</a></div></div>';
   return shell("Producto no encontrado | Lofer Repuestos", "El código buscado no está en el catálogo de Lofer Repuestos.", "Producto", body);
 }
-
+function brandLabel(slug) { for (let i = 0; i < BRANDS.length; i++) if (BRANDS[i][0] === slug) return BRANDS[i][1]; return slug; }
+function relatedSection(brand, rows) {
+  return '<section class="related" aria-labelledby="related-title"><header class="section-head" style="margin:44px 0 20px">'
+    + '<h2 id="related-title">Productos relacionados</h2>'
+    + '<p class="section-sub">Otros repuestos ' + esc(brandLabel(brand)) + ' que podés necesitar.</p></header>'
+    + '<div class="grid grid-4">' + rows.map(cardHtml).join("") + '</div></section>';
+}
 async function renderProducto(env, code) {
   const c = String(code || "").trim();
   if (!c) return { html: notFoundPage(), status: 404 };
-
   let row = null;
-  try {
-    row = await env.DB.prepare("SELECT code, name FROM products WHERE code = ?1").bind(c).first();
-  } catch (e) {
-    row = null;
-  }
+  try { row = await env.DB.prepare("SELECT code, name, brand FROM products WHERE code = ?1").bind(c).first(); } catch (e) { row = null; }
   if (!row) return { html: notFoundPage(), status: 404 };
-
-  const name = row.name || "";
-  const img = pickImage(name);
+  const name = row.name || ""; const brand = row.brand || ""; const img = pickImage(name);
   const wa = "https://wa.me/5491155555555?text=" + encodeURIComponent("Hola, quiero consultar por el repuesto " + row.code + " (" + name + ").");
-
-  const body = '<div class="pd-grid">'
-    + '<div class="pd-media"><img src="' + img + '" alt="' + esc(name) + '" width="800" height="600"></div>'
-    + '<div class="pd-info">'
-    + '<span class="product-code">' + esc(row.code) + '</span>'
-    + '<h1>' + esc(name) + '</h1>'
+  let related = [];
+  if (brand) { try { const st = env.DB.prepare("SELECT code, name FROM products WHERE brand = ?1 AND code <> ?2 ORDER BY code LIMIT 4").bind(brand, row.code); related = (await st.all()).results || []; } catch (e) { related = []; } }
+  const body = '<div class="pd-grid"><div class="pd-media"><img src="' + img + '" alt="' + esc(name) + '" width="800" height="600"></div>'
+    + '<div class="pd-info"><span class="product-code">' + esc(row.code) + '</span><h1>' + esc(name) + '</h1>'
     + '<div class="pd-actions"><a class="btn btn-primary btn-lg" href="' + wa + '" target="_blank" rel="noopener">Consultar por WhatsApp</a>'
     + '<a class="btn btn-ghost btn-lg" href="/catalogo">Volver al catálogo</a></div>'
-    + '<ul class="pd-trust"><li>Garantía escrita</li><li>Factura A / B</li><li>Envío a todo el país</li></ul>'
-    + '</div></div>';
-
-  return {
-    html: shell(name + " | Lofer Repuestos", name + " — repuesto para camión. Consultá disponibilidad por WhatsApp.", name, body),
-    status: 200,
-  };
+    + '<ul class="pd-trust"><li>Garantía escrita</li><li>Factura A / B</li><li>Envío a todo el país</li></ul></div></div>'
+    + (related.length ? relatedSection(brand, related) : '');
+  return { html: shell(name + " | Lofer Repuestos", name + " — repuesto para camión. Consultá disponibilidad por WhatsApp.", name, body), status: 200 };
 }
-
-const PAGE_SIZE = 24;
-const MAX_PAGE = 100;
-const BRANDS = [
-  ["all", "Todas"],
-  ["mercedes-benz", "Mercedes-Benz"],
-  ["scania", "Scania"],
-  ["volvo", "Volvo"],
-  ["iveco", "Iveco"],
-  ["man", "MAN"],
-  ["daf", "DAF"],
-  ["volkswagen", "Volkswagen"],
-  ["universal", "Universales"]
-];
-
-function qs(obj) {
-  const parts = [];
-  for (const k in obj) {
-    const v = obj[k];
-    if (v === null || v === undefined || v === "") continue;
-    parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(v));
-  }
-  return parts.length ? "?" + parts.join("&") : "";
-}
-
+const PAGE_SIZE = 24; const MAX_PAGE = 100;
+const BRANDS = [["all","Todas"],["mercedes-benz","Mercedes-Benz"],["scania","Scania"],["volvo","Volvo"],["iveco","Iveco"],["man","MAN"],["daf","DAF"],["volkswagen","Volkswagen"],["cummins","Cummins"],["fiat","Fiat"],["perkins","Perkins"],["mwm","MWM"],["chevrolet","Chevrolet"],["bosch","Bosch"],["allison","Allison"],["zf","ZF"],["knorr","Knorr"],["ford","Ford"],["universal","Universales"]];
+function qs(obj) { const parts = []; for (const k in obj) { const v = obj[k]; if (v === null || v === undefined || v === "") continue; parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(v)); } return parts.length ? "?" + parts.join("&") : ""; }
 function cardHtml(row) {
-  const code = esc(row.code);
-  const name = esc(row.name);
-  const img = pickImage(row.name);
+  const code = esc(row.code); const name = esc(row.name); const img = pickImage(row.name);
   const href = "/producto?codigo=" + encodeURIComponent(row.code);
-  return '<article class="product">'
-    + '<a class="product-media" href="' + href + '" aria-label="Ver ficha de ' + name + '">'
+  return '<article class="product"><a class="product-media" href="' + href + '" aria-label="Ver ficha de ' + name + '">'
     + '<img src="' + img + '" alt="' + name + '" width="800" height="600" loading="lazy"></a>'
-    + '<div class="product-body"><span class="product-code">' + code + '</span>'
-    + '<h3><a href="' + href + '">' + name + '</a></h3>'
+    + '<div class="product-body"><span class="product-code">' + code + '</span><h3><a href="' + href + '">' + name + '</a></h3>'
     + '<a class="product-more" href="' + href + '">Ver ficha completa →</a></div></article>';
 }
-
 async function renderCatalogo(env, url) {
   const brand = url.searchParams.get("marca") || "all";
   const q = (url.searchParams.get("q") || "").trim();
   let page = parseInt(url.searchParams.get("page") || "1", 10);
-  if (!isFinite(page) || page < 1) page = 1;
-  if (page > MAX_PAGE) page = MAX_PAGE;
+  if (!isFinite(page) || page < 1) page = 1; if (page > MAX_PAGE) page = MAX_PAGE;
   const offset = (page - 1) * PAGE_SIZE;
-
   let rows = [];
   try {
     if (q.length >= 3) {
       const match = '"' + q.replace(/"/g, "") + '"';
-      const st = env.DB.prepare(
-        "SELECT p.code, p.name FROM products_fts JOIN products p ON p.rowid = products_fts.rowid "
-        + "WHERE products_fts MATCH ?1 AND (?2 = 'all' OR p.brand = ?2) "
-        + "ORDER BY p.code LIMIT ?3 OFFSET ?4"
-      ).bind(match, brand, PAGE_SIZE + 1, offset);
+      const st = env.DB.prepare("SELECT p.code, p.name FROM products_fts JOIN products p ON p.rowid = products_fts.rowid WHERE products_fts MATCH ?1 AND (?2 = 'all' OR p.brand = ?2) ORDER BY p.code LIMIT ?3 OFFSET ?4").bind(match, brand, PAGE_SIZE + 1, offset);
       rows = (await st.all()).results || [];
     } else if (q.length > 0) {
-      const st = env.DB.prepare(
-        "SELECT code, name FROM products WHERE code LIKE ?1 || '%' AND (?2 = 'all' OR brand = ?2) "
-        + "ORDER BY code LIMIT ?3 OFFSET ?4"
-      ).bind(q.toUpperCase(), brand, PAGE_SIZE + 1, offset);
+      const st = env.DB.prepare("SELECT code, name FROM products WHERE code LIKE ?1 || '%' AND (?2 = 'all' OR brand = ?2) ORDER BY code LIMIT ?3 OFFSET ?4").bind(q.toUpperCase(), brand, PAGE_SIZE + 1, offset);
       rows = (await st.all()).results || [];
     } else {
-      const st = env.DB.prepare(
-        "SELECT code, name FROM products WHERE (?1 = 'all' OR brand = ?1) "
-        + "ORDER BY code LIMIT ?2 OFFSET ?3"
-      ).bind(brand, PAGE_SIZE + 1, offset);
+      const st = env.DB.prepare("SELECT code, name FROM products WHERE (?1 = 'all' OR brand = ?1) ORDER BY code LIMIT ?2 OFFSET ?3").bind(brand, PAGE_SIZE + 1, offset);
       rows = (await st.all()).results || [];
     }
-  } catch (e) {
-    rows = [];
-  }
-
-  const hasNext = rows.length > PAGE_SIZE;
-  const list = rows.slice(0, PAGE_SIZE);
-
+  } catch (e) { rows = []; }
+  const hasNext = rows.length > PAGE_SIZE; const list = rows.slice(0, PAGE_SIZE);
   let chips = '<div class="filter-group"><span class="filter-label">Marca</span><div class="chips" role="group" aria-label="Filtrar por marca">';
-  for (let i = 0; i < BRANDS.length; i++) {
-    const val = BRANDS[i][0];
-    const active = val === brand;
-    const href = "/catalogo" + qs({ marca: val === "all" ? "" : val, q: q });
-    chips += '<a class="chip' + (active ? " is-active" : "") + '" href="' + href + '">' + esc(BRANDS[i][1]) + "</a>";
-  }
+  for (let i = 0; i < BRANDS.length; i++) { const val = BRANDS[i][0]; const active = val === brand; const href = "/catalogo" + qs({ marca: val === "all" ? "" : val, q: q }); chips += '<a class="chip' + (active ? " is-active" : "") + '" href="' + href + '">' + esc(BRANDS[i][1]) + "</a>"; }
   chips += "</div></div>";
-
   const hiddenBrand = brand === "all" ? "" : '<input type="hidden" name="marca" value="' + esc(brand) + '">';
   const searchForm = '<form class="search-box" method="get" action="/catalogo" role="search">'
     + '<svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
-    + '<input type="search" name="q" class="search-input" value="' + esc(q) + '" placeholder="Buscar por código o nombre (ej. bomba agua OM364)" aria-label="Buscar producto por código o nombre">'
-    + hiddenBrand
-    + '<button type="submit" class="btn btn-sm btn-primary">Buscar</button>'
-    + "</form>";
-
+    + '<input type="search" name="q" class="search-input" value="' + esc(q) + '" placeholder="Buscar por código o nombre (ej. bomba agua OM364)" aria-label="Buscar producto por código o nombre">' + hiddenBrand
+    + '<button type="submit" class="btn btn-sm btn-primary">Buscar</button><button type="button" class="mic-btn" id="voiceSearch" hidden aria-label="Buscar por voz" aria-pressed="false" title="Buscar por voz"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3m5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"></path></svg></button></form><script>(function(){var b=document.getElementById("voiceSearch"),i=document.querySelector(".search-input");if(!b||!i)return;var S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S)return;b.hidden=false;var r=new S();r.lang="es-AR";r.interimResults=false;r.maxAlternatives=1;b.addEventListener("click",function(){if(b.getAttribute("aria-pressed")==="true"){r.stop();return}try{r.start()}catch(e){}});r.onstart=function(){b.setAttribute("aria-pressed","true");b.classList.add("is-listening")};r.onend=function(){b.setAttribute("aria-pressed","false");b.classList.remove("is-listening")};r.onerror=function(){b.setAttribute("aria-pressed","false");b.classList.remove("is-listening")};r.onresult=function(e){var t=e.results[0][0].transcript;i.value=t;if(i.form)i.form.submit()}})();</script>';
   const base = { marca: brand === "all" ? "" : brand, q: q };
   const prevHref = "/catalogo" + qs({ marca: base.marca, q: base.q, page: page - 1 });
   const nextHref = "/catalogo" + qs({ marca: base.marca, q: base.q, page: page + 1 });
-
-  let pager = '<div class="filter-status"><span>Página ' + page + (q ? ' · resultados para "' + esc(q) + '"' : "") + "</span>"
-    + '<span class="pager">';
+  let pager = '<div class="filter-status"><span>Página ' + page + (q ? ' · resultados para "' + esc(q) + '"' : "") + '</span><span class="pager">';
   if (page > 1) pager += '<a class="chip" href="' + prevHref + '">← Anterior</a>';
   if (hasNext) pager += '<a class="chip" href="' + nextHref + '">Siguiente →</a>';
-  pager += "</span></div>";
-
+  if (q || brand !== "all") pager += '<a class="chip chip--reset" href="/catalogo">Limpiar filtros</a>'; pager += "</span></div>";
   let grid;
-  if (list.length === 0) {
-    grid = '<div class="catalog-empty"><p>No encontramos productos con ese criterio.</p>'
-      + '<a class="btn btn-ghost" href="https://wa.me/5491155555555?text=Hola%2C%20busco%20un%20repuesto" target="_blank" rel="noopener">Consultanos por WhatsApp</a></div>';
-  } else {
-    grid = '<div class="grid grid-4">' + list.map(cardHtml).join("") + "</div>";
-  }
-
-  const body = '<header class="section-head" style="margin-bottom:28px"><p class="eyebrow">Catálogo</p>'
-    + "<h2>Repuestos disponibles</h2>"
+  if (list.length === 0) { grid = '<div class="catalog-empty"><p>No encontramos productos con ese criterio.</p><a class="btn btn-ghost" href="https://wa.me/5491155555555?text=Hola%2C%20busco%20un%20repuesto" target="_blank" rel="noopener">Consultanos por WhatsApp</a></div>'; }
+  else { grid = '<div class="grid grid-4">' + list.map(cardHtml).join("") + "</div>"; }
+  const body = '<header class="section-head" style="margin-bottom:28px"><p class="eyebrow">Catálogo</p><h2>Repuestos disponibles</h2>'
     + '<p class="section-sub">Buscá por código o por nombre. Podés combinar la búsqueda con el filtro por marca.</p></header>'
-    + '<div class="filters">' + searchForm + chips + pager + "</div>"
-    + grid
+    + '<div class="filters">' + searchForm + chips + pager + "</div>" + grid
     + '<p class="catalog-note">Consultá disponibilidad y precio por WhatsApp antes de comprar.</p>';
-
   return shell("Catálogo de repuestos | Lofer Repuestos", "Catálogo de repuestos para camiones. Buscá por código o nombre y filtrá por marca.", "Catálogo", body);
 }
-
+async function homeWithDestacados(env) {
+  let html = HOME_HTML;
+  try {
+    const st = env.DB.prepare("SELECT code, name FROM products ORDER BY code LIMIT 8");
+    const rows = (await st.all()).results || [];
+    if (rows.length) {
+      const cards = rows.map(cardHtml).join("");
+      let out = html.replace(/<section class="section section--alt" id="catalogo">[\s\S]*?<\/section>/, '<section class="section section--alt" id="catalogo" style="padding-top:0;padding-bottom:0"><div style="position:relative;overflow:hidden;border-radius:20px;background:#0b1220;box-shadow:0 18px 40px rgba(11,18,32,.35)"><img src="https://plus.unsplash.com/premium_photo-1682144324433-ae1ee89a0238?w=1600&auto=format&fit=crop&q=70&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Camiones" style="display:block;width:100%;height:440px;object-fit:cover;object-position:center"><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,32,.86) 0%,rgba(11,18,32,.66) 45%,rgba(11,18,32,.32) 100%)"></div><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center"><p style="margin:0 0 12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#f5c518;font-weight:700">Catálogo</p><h2 style="margin:0 0 14px;color:#ffffff;font-size:clamp(26px,4vw,40px);line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,.45)">Todos nuestros repuestos</h2><p style="margin:0 auto 28px;max-width:520px;color:rgba(255,255,255,.85);font-size:17px;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.4)">Buscá por código o por nombre y filtrá por marca.</p><a class="btn btn-primary btn-lg" href="/catalogo">Ver catálogo completo</a></div></div></section>');
+      const anchor = out.indexOf('id="catalogFilters"');
+      const marker = '<div class="grid grid-4">';
+      const at = out.indexOf(marker, anchor === -1 ? 0 : anchor);
+      if (at !== -1 && anchor !== -1) out = out.slice(0, at + marker.length) + cards + out.slice(at + marker.length);
+      out = out.replace(/>12 productos</, ">8 destacados<");
+      out = out.replace(/href="#catalogo"/g, 'href="/catalogo"');
+      out = out.replace('<div class="filters" id="catalogFilters">', '<div class="filters" id="catalogFilters" hidden>');
+      out = out.replace(/href="https:\/\/wa\.me\/[^"]*cat%C3%A1logo%20completo"/, 'href="/catalogo"');
+      html = out;
+    }
+  } catch (e) {}
+  return html;
+}
 export default {
   async fetch(request, env) {
-    const url = new URL(request.url);
-    const path = url.pathname;
-
+    const url = new URL(request.url); const path = url.pathname;
+    if (path === "/" || path === "/index.html") {
+      return new Response(await homeWithDestacados(env), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+    }
     if (path === "/catalogo" || path === "/catalogo/") {
       const html = await renderCatalogo(env, url);
-      return new Response(html, {
-        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60" },
-      });
+      return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
     }
-
     if (path === "/api/destacados") {
       let rows = [];
-      try {
-        const st = env.DB.prepare("SELECT code, name FROM products ORDER BY code LIMIT 8");
-        rows = (await st.all()).results || [];
-      } catch (e) {
-        rows = [];
-      }
+      try { const st = env.DB.prepare("SELECT code, name FROM products ORDER BY code LIMIT 8"); rows = (await st.all()).results || []; } catch (e) { rows = []; }
       const data = rows.map((r) => ({ code: r.code, name: r.name, image: pickImage(r.name) }));
-      return new Response(JSON.stringify(data), {
-        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=300" },
-      });
+      return new Response(JSON.stringify(data), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=300" } });
     }
-
     if (path === "/producto" || path === "/producto/" || path.startsWith("/producto/")) {
       let code = url.searchParams.get("codigo");
       if (!code && path.startsWith("/producto/")) code = decodeURIComponent(path.slice("/producto/".length));
       const out = await renderProducto(env, code);
-      return new Response(out.html, {
-        status: out.status,
-        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60" },
-      });
+      return new Response(out.html, { status: out.status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
     }
-
+    return env.ASSETS.fetch(request);
+  },
+};
     return env.ASSETS.fetch(request);
   },
 };
