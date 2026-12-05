@@ -2,10 +2,14 @@ name = "lofer-repuestos"
 compatibility_date = "2026-11-01"
 main = "worker.js"
 
-# Archivos estáticos del sitio (se sirven desde la raíz del proyecto).
-# .assetsignore excluye los archivos que NO deben publicarse.
+[[d1_databases]]
+binding = "DB"
+database_name = "lofer-catalogo"
+database_id = "8059e376-2ea9-4dc1-a7b1-9d3619289a68"
+
 [assets]
 directory = "."
 binding = "ASSETS"
 html_handling = "auto-trailing-slash"
 not_found_handling = "404-page"
+run_worker_first = ["/producto", "/producto/*", "/catalogo", "/catalogo/*", "/api/*"]
